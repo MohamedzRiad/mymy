@@ -5,10 +5,10 @@ class CustomLoadingAnimation extends StatefulWidget {
   const CustomLoadingAnimation({super.key});
 
   @override
-  _CustomLoadingAnimationState createState() => _CustomLoadingAnimationState();
+  CustomLoadingAnimationState createState() => CustomLoadingAnimationState();
 }
 
-class _CustomLoadingAnimationState extends State<CustomLoadingAnimation>
+class CustomLoadingAnimationState extends State<CustomLoadingAnimation>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
@@ -65,7 +65,7 @@ class _LoadingPainter extends CustomPainter {
 
     // --- Wi-Fi Phase ---
     if (transitionPhase < 1.0) {
-      paint.color = Colors.blue.withOpacity(1.0 - transitionPhase);
+      paint.color = Colors.blue.withAlpha(((1.0 - transitionPhase) * 255).round());
       // Draw Wi-Fi bars
       for (int i = 0; i < 3; i++) {
         final double barAnimation = (wifiPhase > (i * 0.2)) ? (math.sin((wifiPhase - (i*0.2)) * math.pi) * 0.5 + 0.5) : 0.0;
@@ -77,7 +77,7 @@ class _LoadingPainter extends CustomPainter {
 
     // --- Bluetooth Phase ---
     if (transitionPhase > 0.0) {
-      paint.color = const Color(0xFF00BFFF).withOpacity(transitionPhase);
+      paint.color = const Color(0xFF00BFFF).withAlpha((transitionPhase * 255).round());
       paint.strokeWidth = 5.0;
       // Draw Bluetooth symbol
       final Path path = Path();
@@ -94,7 +94,7 @@ class _LoadingPainter extends CustomPainter {
       if (bluetoothPhase > 0) {
         final double pulseAnimation = (bluetoothPhase * 2) % 1.0;
         final pulsePaint = Paint()
-          ..color = const Color(0xFF00BFFF).withOpacity(1.0 - pulseAnimation)
+          ..color = const Color(0xFF00BFFF).withAlpha(((1.0 - pulseAnimation) * 255).round())
           ..style = PaintingStyle.stroke
           ..strokeWidth = 4.0 * (1.0 - pulseAnimation);
         canvas.drawCircle(center, 40 * pulseAnimation, pulsePaint);

@@ -14,7 +14,7 @@ class FileTransferScreen extends StatelessWidget {
     FilePickerResult? result = await FilePicker.platform.pickFiles();
 
     if (result != null) {
-      print('Picked file: ${result.files.single.path}');
+      debugPrint('Picked file: ${result.files.single.path}');
     } else {
       // User canceled the picker
     }

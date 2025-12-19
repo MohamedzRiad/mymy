@@ -6,10 +6,10 @@ class DevicesScreen extends StatefulWidget {
   const DevicesScreen({super.key});
 
   @override
-  _DevicesScreenState createState() => _DevicesScreenState();
+  DevicesScreenState createState() => DevicesScreenState();
 }
 
-class _DevicesScreenState extends State<DevicesScreen> {
+class DevicesScreenState extends State<DevicesScreen> {
   @override
   void initState() {
     super.initState();

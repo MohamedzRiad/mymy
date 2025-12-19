@@ -5,10 +5,10 @@ class TrackingScreen extends StatefulWidget {
   const TrackingScreen({super.key});
 
   @override
-  _TrackingScreenState createState() => _TrackingScreenState();
+  TrackingScreenState createState() => TrackingScreenState();
 }
 
-class _TrackingScreenState extends State<TrackingScreen> with TickerProviderStateMixin {
+class TrackingScreenState extends State<TrackingScreen> with TickerProviderStateMixin {
   double _signalStrength = 0.5;
   late AnimationController _controller;
   late AudioPlayer _audioPlayer;
@@ -97,7 +97,7 @@ class ConcentricCirclesPainter extends CustomPainter {
       ..strokeWidth = 2.0;
 
     if (signalStrength > 0.9) {
-      paint.color = Colors.green.withOpacity(animation.value);
+      paint.color = Colors.green.withAlpha((animation.value * 255).round());
       const icon = Icons.check_circle;
       final textPainter = TextPainter(
         text: TextSpan(
@@ -105,7 +105,7 @@ class ConcentricCirclesPainter extends CustomPainter {
           style: TextStyle(
             fontSize: 100 * animation.value,
             fontFamily: icon.fontFamily,
-            color: Colors.green.withOpacity(animation.value),
+            color: Colors.green.withAlpha((animation.value * 255).round()),
           ),
         ),
         textDirection: TextDirection.ltr,

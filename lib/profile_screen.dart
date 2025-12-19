@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:glassmorphism/glassmorphism.dart';
 import 'package:provider/provider.dart';
 
+import 'profile_provider.dart';
+
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -29,8 +31,8 @@ class ProfileScreen extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Colors.white.withOpacity(0.2),
-                  Colors.white.withOpacity(0.1),
+                  Colors.white.withAlpha(51),
+                  Colors.white.withAlpha(26),
                 ],
                 stops: const [0.1, 1],
               ),
@@ -38,8 +40,8 @@ class ProfileScreen extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Colors.white.withOpacity(0.5),
-                  Colors.white.withOpacity(0.5),
+                  Colors.white.withAlpha(128),
+                  Colors.white.withAlpha(128),
                 ],
               ),
               child: Padding(

@@ -24,8 +24,8 @@ class BottomNavBar extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              settingsProvider.navBarColor.withOpacity(settingsProvider.navBarTransparency),
-              settingsProvider.navBarColor.withOpacity(settingsProvider.navBarTransparency - 0.05),
+              settingsProvider.navBarColor.withAlpha((settingsProvider.navBarTransparency * 255).round()),
+              settingsProvider.navBarColor.withAlpha(((settingsProvider.navBarTransparency - 0.05) * 255).round()),
             ],
             stops: const [0.1, 1],
           ),
@@ -33,8 +33,8 @@ class BottomNavBar extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              settingsProvider.navBarColor.withOpacity(0.5),
-              Colors.white.withOpacity(0.3),
+              settingsProvider.navBarColor.withAlpha(128),
+              Colors.white.withAlpha(77),
             ],
           ),
           child: BottomNavigationBar(
@@ -43,7 +43,7 @@ class BottomNavBar extends StatelessWidget {
             backgroundColor: Colors.transparent,
             elevation: 0,
             selectedItemColor: settingsProvider.navBarColor,
-            unselectedItemColor: Colors.white.withOpacity(0.6),
+            unselectedItemColor: Colors.white.withAlpha(153),
             type: BottomNavigationBarType.fixed,
             iconSize: 26,
             selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
